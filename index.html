@@ -289,9 +289,9 @@
 
 <script>
 // ============================================================
-//  設定 ※Anthropic API
+//  設定 ※Cloudflare Workers経由でAnthropicAPIを呼び出す
 // ============================================================
-const apiKey = 'YOUR_ANTHROPIC_API_KEY'; // ★ここにAnthropicのAPIキーを入れる
+const WORKER_URL = 'https://kaigi-mikkke.yymmatsu.workers.dev';
 
 // ============================================================
 //  専門家プール（15名）
@@ -360,7 +360,7 @@ function renderPoolPreview() {
 }
 
 // ============================================================
-//  API呼び出し (Anthropic API)
+//  API呼び出し (Cloudflare Workers経由)
 // ============================================================
 async function callAPI(systemPrompt, userMsg, maxTokens = 1500) {
   const body = {
@@ -376,14 +376,9 @@ async function callAPI(systemPrompt, userMsg, maxTokens = 1500) {
 
   while (retryCount <= maxRetries) {
     try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
+      const res = await fetch(WORKER_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       });
 
