@@ -344,6 +344,11 @@
 //  パスワード認証
 // ============================================================
 const CORRECT_PASSWORD = 'kaigi2026';
+const PAY_START = new Date('2026-04-01'); // 有料化開始日
+
+function needsPassword() {
+  return new Date() >= PAY_START;
+}
 
 function checkPassword() {
   const input = document.getElementById('pw-input').value;
@@ -359,8 +364,8 @@ function checkPassword() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  // パスワード認証チェック
-  if (sessionStorage.getItem('kaigi-auth') === '1') {
+  // 4月1日以降かつ未認証の場合のみパスワード画面を表示
+  if (!needsPassword() || sessionStorage.getItem('kaigi-auth') === '1') {
     document.getElementById('pw-screen').style.display = 'none';
   }
   // アプリ初期化
